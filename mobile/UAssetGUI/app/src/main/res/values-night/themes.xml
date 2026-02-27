@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.UAssetGUI" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/purple_primary</item>
+        <item name="colorSecondary">@color/blue_accent</item>
+        <item name="colorError">@color/red_alert</item>
+    </style>
+</resources>

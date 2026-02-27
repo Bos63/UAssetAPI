@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UAssetGUI Admin Key Panel</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#151A22; color:#fff; margin:0; padding:20px; }
+    button { background:#7E3AF2; color:#fff; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; }
+    input { padding:8px; border-radius:8px; border:1px solid #444; background:#222; color:#fff; }
+    table { width:100%; margin-top:16px; border-collapse: collapse; }
+    td,th { border-bottom:1px solid #333; padding:8px; text-align:left; }
+  </style>
+</head>
+<body>
+  <h1>UAssetGUI Admin Panel</h1>
+  <p>Yeni key üretin, aktif/pasif edin ve mobil uygulama doğrulamasında kullanın.</p>
+  <input id="note" placeholder="Not (opsiyonel)" />
+  <button onclick="createKey()">Yeni Key</button>
+  <table>
+    <thead><tr><th>Key</th><th>Not</th><th>Durum</th><th>İşlem</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+<script>
+const api='';
+async function load(){
+ const r=await fetch(api+'/api/admin/keys'); const d=await r.json();
+ const tbody=document.getElementById('rows'); tbody.innerHTML='';
+ d.keys.forEach(k=>{
+   const tr=document.createElement('tr');
+   tr.innerHTML=`<td>${k.key}</td><td>${k.note}</td><td>${k.active?'Aktif':'Pasif'}</td><td><button onclick="toggleKey('${k.key}')">Değiştir</button></td>`;
+   tbody.appendChild(tr);
+ })
+}
+async function createKey(){
+ await fetch(api+'/api/admin/keys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note:document.getElementById('note').value})});
+ load();
+}
+async function toggleKey(key){
+ await fetch(api+'/api/admin/keys/'+encodeURIComponent(key)+'/toggle',{method:'POST'});
+ load();
+}
+load();
+</script>
+</body>
+</html>
