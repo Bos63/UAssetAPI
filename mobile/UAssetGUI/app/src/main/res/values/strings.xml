@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">UAssetGUI</string>
+    <string name="enter_key">Lisans key girin</string>
+    <string name="logo_placeholder">Logo Alanı</string>
+    <string name="login">Giriş Yap</string>
+    <string name="pair_warning">UAsset ve UEXP birlikte seçilmelidir.</string>
+</resources>

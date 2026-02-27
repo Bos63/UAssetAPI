@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="UAsset + UEXP eşleştirmesi bekleniyor" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp">
+
+        <EditText
+            android:id="@+id/editorArea"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="top|start"
+            android:hint="Satır satır düzenleme alanı"
+            android:inputType="textMultiLine"
+            android:minWidth="1200dp"
+            android:textSize="13sp"
+            android:typeface="monospace" />
+    </HorizontalScrollView>
+
+</LinearLayout>
